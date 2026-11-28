@@ -1,5 +1,4 @@
 #include "../include/flat-pool.h"
-#include "../include/error.h"
 #include <assert.h>
 #include <stdlib.h>
 #include <sys/mman.h>
