@@ -4,11 +4,11 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-static size_t z__min_max_heap_parent(size_t i);
-static size_t z__min_max_heap_grandparent(size_t i);
-static size_t z__min_max_heap_left(size_t i);
-static size_t z__min_max_heap_right(size_t i);
-static bool z__min_max_heap_is_min_level(size_t i);
+static inline size_t z__min_max_heap_parent(size_t i);
+static inline size_t z__min_max_heap_grandparent(size_t i);
+static inline size_t z__min_max_heap_left(size_t i);
+static inline size_t z__min_max_heap_right(size_t i);
+static inline bool z__min_max_heap_is_min_level(size_t i);
 
 void z__min_max_heap_heapify_up_min(Z_Min_Max_Heap *heap, size_t i);
 void z__min_max_heap_heapify_up_max(Z_Min_Max_Heap *heap, size_t i);
@@ -19,54 +19,54 @@ void z__min_max_heap_heapify_down_max(Z_Min_Max_Heap *heap, size_t i);
 void z__min_max_heap_heapify_down(Z_Min_Max_Heap *heap, size_t i);
 size_t z__min_max_heap_get_max_index(const Z_Min_Max_Heap *heap);
 
-static size_t z__min_max_heap_parent(size_t i)
+static inline size_t z__min_max_heap_parent(size_t i)
 {
 	return (i - 1) / 2;
 }
 
-static size_t z__min_max_heap_grandparent(size_t i)
+static inline size_t z__min_max_heap_grandparent(size_t i)
 {
     return z__min_max_heap_parent(z__min_max_heap_parent(i));
 }
 
-static bool z__min_max_heap_has_grandparent(size_t i)
+static inline bool z__min_max_heap_has_grandparent(size_t i)
 {
     return i != 0 && z__min_max_heap_parent(i) != 0;
 }
 
-static size_t z__min_max_heap_has_children(const Z_Min_Max_Heap *heap, size_t i)
+static inline size_t z__min_max_heap_has_children(const Z_Min_Max_Heap *heap, size_t i)
 {
     return heap->elements.length > z__min_max_heap_left(i);
 }
 
-static size_t z__min_max_heap_left(size_t i)
+static inline size_t z__min_max_heap_left(size_t i)
 {
 	return (i * 2) + 1;
 }
 
-static size_t z__min_max_heap_right(size_t i)
+static inline size_t z__min_max_heap_right(size_t i)
 {
 	return (i * 2) + 2;
 }
 
-static bool z__min_max_heap_is_min_level(size_t i)
+static inline bool z__min_max_heap_is_min_level(size_t i)
 {
     size_t depth = (size_t)log2((double)i + 1.0);
     return depth % 2 == 0;
 }
 
-static int z__min_max_heap_compare(const Z_Min_Max_Heap *heap, size_t a, size_t b)
+static inline int z__min_max_heap_compare(const Z_Min_Max_Heap *heap, size_t a, size_t b)
 {
     return heap->compare(heap->elements.ptr[a], heap->elements.ptr[b]);
 }
 
-static bool z__min_max_heap_is_grandchild(size_t possible_grandchild, size_t i)
+static inline bool z__min_max_heap_is_grandchild(size_t possible_grandchild, size_t i)
 {
     return z__min_max_heap_has_grandparent(possible_grandchild)
         && z__min_max_heap_grandparent(possible_grandchild) == i;
 }
 
-static void z__min_max_heap_swap(Z_Min_Max_Heap *heap, size_t a, size_t b)
+static inline void z__min_max_heap_swap(Z_Min_Max_Heap *heap, size_t a, size_t b)
 {
     void *tmp = heap->elements.ptr[a];
     heap->elements.ptr[a] = heap->elements.ptr[b];
