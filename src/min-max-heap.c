@@ -273,6 +273,7 @@ void *z_min_max_heap_pop_max(Z_Min_Max_Heap *heap)
     size_t max_index = z__min_max_heap_get_max_index(heap);
     void *max = heap->elements.ptr[max_index];
     heap->elements.ptr[max_index] = z_array_pop(&heap->elements);
+    z__min_max_heap_heapify_down(heap, max_index);
 
     return max;
 }
